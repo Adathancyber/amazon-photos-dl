@@ -14,8 +14,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
-        python: ["3.9", "3.13"]
+        include:
+          # 3.9 = the python3 that ships with macOS Command Line Tools
+          - { os: macos-latest, python: "3.9" }
+          - { os: macos-latest, python: "3.13" }
+          # ubuntu-latest no longer provides 3.9, so test it on 22.04
+          - { os: ubuntu-22.04, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.13" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
