@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Generated launcher (created by install.sh)
+/amazon-photos-dl
+
+# Never commit credentials or download state
+cookies*.json
+cookies*.txt
+*.sqlite
+failed.txt
+*.part
+
+# OS
+.DS_Store
